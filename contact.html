@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - R I Y O</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f1f5f9;
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* BACKGROUND GLOW */
+        .glow-1, .glow-2 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .glow-1 {
+            width: 350px;
+            height: 350px;
+            background: #10b981;
+            top: -80px;
+            left: -80px;
+        }
+
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: #0ee969;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* MAIN CARD */
+        .container {
+            width: 100%;
+            max-width: 700px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #10b981;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 6px;
+            border-radius: 50px;
+            border: 1px solid #e2e8f0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 16px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #10b981;
+            color: white;
+        }
+
+        nav a.active {
+            background: #10b981;
+            color: white;
+        }
+
+        /* CONTENT */
+        .content {
+            text-align: center;
+            padding: 45px 10px;
+        }
+
+        .icon {
+            width: 85px;
+            height: 85px;
+            background: #d1fae5;
+            color: #059669;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 25px;
+            font-size: 42px;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .content h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .content h1 span {
+            color: #10b981;
+        }
+
+        .content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* WHATSAPP CARD */
+        .contact-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .whatsapp-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .contact-info h3 {
+            color: #0f172a;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .contact-info p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #10b981, #0ee97c);
+            color: white;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+            }
+
+            nav a {
+                padding: 9px 13px;
+            }
+
+            .content h1 {
+                font-size: 26px;
+            }
+
+            .contact-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo">R I Y O<span>.</span></div>
+
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="About.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <div class="icon">✉</div>
+
+            <h1>Get In <span>Touch!</span></h1>
+
+            <p>
+                Punya pertanyaan, ingin bekerja sama, atau sekadar ingin menyapa?
+                Jangan ragu untuk menghubungi saya melalui WhatsApp.
+                Saya akan senang menerima pesan dari Anda!
+            </p>
+
+            <!-- WHATSAPP -->
+            <div class="contact-card">
+
+                <div class="contact-info">
+                    <div class="whatsapp-icon">☘</div>
+
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>+62 896-5458-6014</p>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/6289654586014"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
+                    Hubungi Saya →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            Copyright &copy; 2026 by <span>Arkans</span>.
+            All Rights Reserved.
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - R I Y O</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f1f5f9;
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND GLOW */
+        .glow-1, .glow-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .glow-1 {
+            width: 350px;
+            height: 350px;
+            background: #10b981;
+            top: -50px;
+            left: -50px;
+        }
+
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: #0ee969;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* KARTU UTAMA */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HEADER: PROFIL KIRI & NAVIGASI KANAN */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            gap: 20px;
+            flex-wrap: nowrap;
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #10b981;
+            padding: 2px;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .profile-info h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-info h2 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* NAVIGASI */
+        .nav-pills {
+            display: flex;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 6px;
+            border-radius: 50px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .nav-pills a {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pills a:hover {
+            color: #0f172a;
+        }
+
+        .nav-pills a.active {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* KONTEN TEKS */
+        .text-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #47694c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .text-section p.highlight {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        /* SOSIAL MEDIA */
+        .social-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-gradient {
+            display: inline-block;
+            padding: 14px 28px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #10b981, #0ee97c);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        /* GALERI FOTO */
+        .gallery-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-section img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .gallery-section img:hover {
+            transform: scale(1.03);
+            border-color: #10b92c;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+            .glass-card {
+                padding: 30px 20px;
+            }
+
+            .header-section {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .profile-container {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .profile-img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .profile-info h1 {
+                font-size: 20px;
+            }
+
+            .profile-info h2 {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .nav-pills {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .gallery-section {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-section img {
+                height: 200px;
+            }
+
+            .social-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-gradient {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- KARTU UTAMA -->
+    <div class="glass-card">
+
+        <!-- HEADER -->
+        <div class="header-section">
+
+            <!-- PROFIL SEBELAH KIRI -->
+            <div class="profile-container">
+                <img src="c:\Users\pplg\Downloads\roronoazoro.jpg"
+                     alt="Profile"
+                     class="profile-img">
+
+                <div class="profile-info">
+                    <h1>R I Y O</h1>
+                    <h2>Penjoki fenrir dongkak</h2>
+                </div>
+            </div>
+
+            <!-- NAVIGASI SEBELAH KANAN -->
+            <div class="nav-pills">
+                <a href="home.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <!-- KONTEN TEKS -->
+        <div class="text-section">
+            <p class="highlight">
+                Halo! Selamat datang di ruang kreatif saya.
+            </p>
+
+            <p>
+                Ini adalah web uji coba, jadi maklumi lah jika ada kesalahan kecil di dalamnya. Saya sangat tertarik dengan game (khususnya Mobile Legend) dan pengembangan web.
+            </p>
+
+            <p>
+                Aku harap web ini dapat berfungsi sesuai keinginan pribadi saya, dan semoga web ini bisa berkembang lebih jauh lagi ke depannya.
+            </p>
+        </div>
+
+        <!-- TOMBOL SOSIAL MEDIA -->
+        <div class="social-actions">
+            <a href="https://www.tiktok.com/@ryo.xpplg1?is_from_webapp=1&sender_device=pc"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-gradient">
+                Ikuti TikTok
+            </a>
+
+            <a href="https://www.instagram.com/arkannnxssry01/?utm_source=qr&r=nametag"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-gradient">
+                Ikuti Instagram
+            </a>
+        </div>
+
+        <!-- GALERI FOTO -->
+        <div class="gallery-section">
+            <img src="c:\Users\pplg\Downloads\WhatsApp Image 2026-11-04 at 11.26.12.jpeg"
+                 alt="TikTok">
+
+            <img src="c:\Users\pplg\Downloads\WhatsApp Image 2026-11-04 at 11.26.28.jpeg"
+                 alt="Instagram">
+        </div>
+
+    </div>
+
+</body>
+</html>
